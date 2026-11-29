@@ -25,3 +25,31 @@ expectType<Disposable>(disposableListener(target, "click", noop));
 expectType<Disposable>(
   disposableListener(target, "click", noop, { once: true })
 );
+
+declare const button: HTMLButtonElement;
+expectType<Disposable>(
+  disposableListener(button, "click", function (event) {
+    expectType<HTMLButtonElement>(this);
+    expectType<HTMLElementEventMap["click"]>(event);
+  })
+);
+
+declare const document_: Document;
+expectType<Disposable>(
+  disposableListener(document_, "keydown", (event) => {
+    expectType<KeyboardEvent>(event);
+  })
+);
+
+declare const window_: Window;
+expectType<Disposable>(
+  disposableListener(window_, "resize", (event) => {
+    expectType<WindowEventMap["resize"]>(event);
+  })
+);
+
+expectType<Disposable>(
+  disposableListener(button, "custom-event", (event) => {
+    expectType<Event>(event);
+  })
+);
