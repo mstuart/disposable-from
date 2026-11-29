@@ -59,6 +59,27 @@ const listener = disposableListener(eventTarget, 'click', () => console.log('cli
 listener[Symbol.dispose](); // Removes the event listener
 ```
 */
+export function disposableListener<
+  T extends HTMLElement,
+  K extends keyof HTMLElementEventMap,
+>(
+  target: T,
+  event: K,
+  listener: (this: T, event: HTMLElementEventMap[K]) => void,
+  options?: AddEventListenerOptions | boolean
+): Disposable;
+export function disposableListener<K extends keyof DocumentEventMap>(
+  target: Document,
+  event: K,
+  listener: (this: Document, event: DocumentEventMap[K]) => void,
+  options?: AddEventListenerOptions | boolean
+): Disposable;
+export function disposableListener<K extends keyof WindowEventMap>(
+  target: Window,
+  event: K,
+  listener: (this: Window, event: WindowEventMap[K]) => void,
+  options?: AddEventListenerOptions | boolean
+): Disposable;
 export function disposableListener(
   target: EventTarget,
   event: string,
