@@ -62,6 +62,7 @@ Adds an event listener and returns a disposable that removes it.
 ### disposableCallback(setup)
 
 Calls `setup()` which should return a teardown function. Returns a disposable that runs the teardown.
+Throws a `TypeError` at setup time if no teardown function is returned.
 
 ## Related
 
