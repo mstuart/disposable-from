@@ -89,6 +89,7 @@ export function disposableListener(
 
 /**
 Create a disposable from a setup function that returns a teardown function.
+Throws TypeError during setup if it does not return a function.
 
 @param setup - A function that performs setup and returns a teardown function.
 @returns A disposable that runs the teardown on dispose.

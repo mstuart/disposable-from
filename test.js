@@ -143,6 +143,13 @@ test("disposableCallback runs setup immediately", (t) => {
   resource[Symbol.dispose]();
 });
 
+test("disposableCallback rejects a missing teardown during setup", (t) => {
+  t.throws(() => disposableCallback(() => undefined), {
+    instanceOf: TypeError,
+    message: "Expected setup to return a teardown function",
+  });
+});
+
 test("disposableCallback runs teardown on dispose", (t) => {
   let tornDown = false;
   const resource = disposableCallback(() => () => {

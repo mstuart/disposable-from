@@ -75,6 +75,9 @@ Create a disposable from a setup function that returns a teardown function.
 */
 export function disposableCallback(setup) {
   const teardown = setup();
+  if (typeof teardown !== "function") {
+    throw new TypeError("Expected setup to return a teardown function");
+  }
   let disposed = false;
   return {
     [Symbol.dispose]() {
