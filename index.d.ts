@@ -106,7 +106,9 @@ const resource = disposableCallback(() => {
 resource[Symbol.dispose](); // Runs the teardown
 ```
 */
-export function disposableCallback<R>(
-  setup: () => () => R,
-  ...syncOnly: Extract<R, PromiseLike<unknown>> extends never ? [] : [never]
+export function disposableCallback<F extends () => unknown>(
+  setup: () => F,
+  ...syncOnly: Extract<ReturnType<F>, PromiseLike<unknown>> extends never
+    ? []
+    : [never]
 ): Disposable;

@@ -20,6 +20,13 @@ declare const asyncCleanup: () => PromiseLike<void>;
 expectError(disposableCallback(() => asyncCleanup));
 declare const mixedCleanup: () => number | Promise<void>;
 expectError(disposableCallback(() => mixedCleanup));
+declare const flag: boolean;
+expectType<Disposable>(
+  disposableCallback(() => (flag ? () => 42 : () => "done"))
+);
+expectError(
+  disposableCallback(() => (flag ? () => 42 : () => Promise.resolve()))
+);
 
 // Disposable has Symbol.dispose
 const timer = disposableTimer(noop, 100);
