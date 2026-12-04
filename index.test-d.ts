@@ -1,4 +1,4 @@
-import { expectType } from "tsd";
+import { expectError, expectType } from "tsd";
 import {
   type Disposable,
   disposableCallback,
@@ -14,6 +14,19 @@ const noop = () => {
 expectType<Disposable>(disposableTimer(noop, 1000));
 expectType<Disposable>(disposableInterval(noop, 500));
 expectType<Disposable>(disposableCallback(() => noop));
+expectType<Disposable>(disposableCallback(() => () => 42));
+expectError(disposableCallback(() => () => Promise.resolve()));
+declare const asyncCleanup: () => PromiseLike<void>;
+expectError(disposableCallback(() => asyncCleanup));
+declare const mixedCleanup: () => number | Promise<void>;
+expectError(disposableCallback(() => mixedCleanup));
+declare const flag: boolean;
+expectType<Disposable>(
+  disposableCallback(() => (flag ? () => 42 : () => "done"))
+);
+expectError(
+  disposableCallback(() => (flag ? () => 42 : () => Promise.resolve()))
+);
 
 // Disposable has Symbol.dispose
 const timer = disposableTimer(noop, 100);

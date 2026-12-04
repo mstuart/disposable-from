@@ -69,8 +69,9 @@ export function disposableListener(target, event, listener, options) {
 
 /**
 Create a disposable from a setup function that returns a teardown function.
+The teardown is synchronous and its return value is discarded.
 
-@param {() => void} setup - A function that performs setup and returns a teardown function.
+@param {() => () => unknown} setup - A function that performs setup and returns a teardown function.
 @returns {Disposable} A disposable that runs the teardown.
 */
 export function disposableCallback(setup) {

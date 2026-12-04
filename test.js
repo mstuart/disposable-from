@@ -170,6 +170,13 @@ test("disposableCallback is safe to dispose multiple times", (t) => {
   t.is(teardownCount, 1);
 });
 
+test("disposableCallback discards a synchronous teardown return value", (t) => {
+  const calls = [];
+  const resource = disposableCallback(() => () => calls.push("teardown"));
+  t.is(resource[Symbol.dispose](), undefined);
+  t.deepEqual(calls, ["teardown"]);
+});
+
 test("disposableCallback teardown is idempotent", (t) => {
   const calls = [];
   const resource = disposableCallback(() => {
