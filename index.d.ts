@@ -90,6 +90,7 @@ export function disposableListener(
 /**
 Create a disposable from a setup function that returns a teardown function.
 Throws TypeError during setup if it does not return a function.
+Teardown must be synchronous; its return value is not awaited.
 
 @param setup - A function that performs setup and returns a teardown function.
 @returns A disposable that runs the teardown on dispose.
@@ -105,4 +106,7 @@ const resource = disposableCallback(() => {
 resource[Symbol.dispose](); // Runs the teardown
 ```
 */
-export function disposableCallback(setup: () => () => void): Disposable;
+export function disposableCallback<R>(
+  setup: () => () => R,
+  ...syncOnly: Extract<R, PromiseLike<unknown>> extends never ? [] : [never]
+): Disposable;

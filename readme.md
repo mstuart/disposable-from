@@ -63,6 +63,9 @@ Adds an event listener and returns a disposable that removes it.
 
 Calls `setup()` which should return a teardown function. Returns a disposable that runs the teardown.
 Throws a `TypeError` at setup time if no teardown function is returned.
+The teardown must be synchronous: its return value is discarded, not awaited.
+TypeScript rejects promise-returning teardowns. Use a separate asynchronous
+resource disposal mechanism for asynchronous cleanup.
 
 ## Related
 
