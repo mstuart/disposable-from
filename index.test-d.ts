@@ -47,6 +47,20 @@ expectType<Disposable>(
   })
 );
 
+declare const svg: SVGSVGElement;
+expectType<Disposable>(
+  disposableListener(svg, "click", function (event) {
+    expectType<SVGSVGElement>(this);
+    expectType<SVGElementEventMap["click"]>(event);
+  })
+);
+
+expectType<Disposable>(
+  disposableListener(svg, "custom-event", (event) => {
+    expectType<Event>(event);
+  })
+);
+
 declare const document_: Document;
 expectType<Disposable>(
   disposableListener(document_, "keydown", (event) => {
