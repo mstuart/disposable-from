@@ -1,4 +1,4 @@
-import { expectType } from "tsd";
+import { expectError, expectType } from "tsd";
 import {
   type Disposable,
   disposableCallback,
@@ -14,6 +14,19 @@ const noop = () => {
 expectType<Disposable>(disposableTimer(noop, 1000));
 expectType<Disposable>(disposableInterval(noop, 500));
 expectType<Disposable>(disposableCallback(() => noop));
+expectType<Disposable>(disposableCallback(() => () => 42));
+expectError(disposableCallback(() => () => Promise.resolve()));
+declare const asyncCleanup: () => PromiseLike<void>;
+expectError(disposableCallback(() => asyncCleanup));
+declare const mixedCleanup: () => number | Promise<void>;
+expectError(disposableCallback(() => mixedCleanup));
+declare const flag: boolean;
+expectType<Disposable>(
+  disposableCallback(() => (flag ? () => 42 : () => "done"))
+);
+expectError(
+  disposableCallback(() => (flag ? () => 42 : () => Promise.resolve()))
+);
 
 // Disposable has Symbol.dispose
 const timer = disposableTimer(noop, 100);
@@ -31,6 +44,20 @@ expectType<Disposable>(
   disposableListener(button, "click", function (event) {
     expectType<HTMLButtonElement>(this);
     expectType<HTMLElementEventMap["click"]>(event);
+  })
+);
+
+declare const svg: SVGSVGElement;
+expectType<Disposable>(
+  disposableListener(svg, "click", function (event) {
+    expectType<SVGSVGElement>(this);
+    expectType<SVGElementEventMap["click"]>(event);
+  })
+);
+
+expectType<Disposable>(
+  disposableListener(svg, "custom-event", (event) => {
+    expectType<Event>(event);
   })
 );
 

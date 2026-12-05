@@ -58,10 +58,17 @@ Creates a `setInterval` and returns a disposable that clears it.
 ### disposableListener(target, event, listener, options?)
 
 Adds an event listener and returns a disposable that removes it.
+TypeScript infers native event and callback receiver types for HTML elements,
+SVG elements, documents and windows. Other event targets and custom events
+use the general `EventTarget` overload.
 
 ### disposableCallback(setup)
 
 Calls `setup()` which should return a teardown function. Returns a disposable that runs the teardown.
+Throws a `TypeError` at setup time if no teardown function is returned.
+The teardown must be synchronous: its return value is discarded, not awaited.
+TypeScript rejects promise-returning teardowns. Use a separate asynchronous
+resource disposal mechanism for asynchronous cleanup.
 
 ## Related
 

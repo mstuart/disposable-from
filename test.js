@@ -143,6 +143,13 @@ test("disposableCallback runs setup immediately", (t) => {
   resource[Symbol.dispose]();
 });
 
+test("disposableCallback rejects a missing teardown during setup", (t) => {
+  t.throws(() => disposableCallback(() => undefined), {
+    instanceOf: TypeError,
+    message: "Expected setup to return a teardown function",
+  });
+});
+
 test("disposableCallback runs teardown on dispose", (t) => {
   let tornDown = false;
   const resource = disposableCallback(() => () => {
@@ -161,6 +168,13 @@ test("disposableCallback is safe to dispose multiple times", (t) => {
   resource[Symbol.dispose]();
   resource[Symbol.dispose]();
   t.is(teardownCount, 1);
+});
+
+test("disposableCallback discards a synchronous teardown return value", (t) => {
+  const calls = [];
+  const resource = disposableCallback(() => () => calls.push("teardown"));
+  t.is(resource[Symbol.dispose](), undefined);
+  t.deepEqual(calls, ["teardown"]);
 });
 
 test("disposableCallback teardown is idempotent", (t) => {

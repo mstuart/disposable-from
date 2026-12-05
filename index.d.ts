@@ -68,6 +68,15 @@ export function disposableListener<
   listener: (this: T, event: HTMLElementEventMap[K]) => void,
   options?: AddEventListenerOptions | boolean
 ): Disposable;
+export function disposableListener<
+  T extends SVGElement,
+  K extends keyof SVGElementEventMap,
+>(
+  target: T,
+  event: K,
+  listener: (this: T, event: SVGElementEventMap[K]) => void,
+  options?: AddEventListenerOptions | boolean
+): Disposable;
 export function disposableListener<K extends keyof DocumentEventMap>(
   target: Document,
   event: K,
@@ -89,6 +98,8 @@ export function disposableListener(
 
 /**
 Create a disposable from a setup function that returns a teardown function.
+Throws TypeError during setup if it does not return a function.
+Teardown must be synchronous; its return value is not awaited.
 
 @param setup - A function that performs setup and returns a teardown function.
 @returns A disposable that runs the teardown on dispose.
@@ -104,4 +115,9 @@ const resource = disposableCallback(() => {
 resource[Symbol.dispose](); // Runs the teardown
 ```
 */
-export function disposableCallback(setup: () => () => void): Disposable;
+export function disposableCallback<F extends () => unknown>(
+  setup: () => F,
+  ...syncOnly: Extract<ReturnType<F>, PromiseLike<unknown>> extends never
+    ? []
+    : [never]
+): Disposable;
