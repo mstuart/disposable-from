@@ -68,6 +68,15 @@ export function disposableListener<
   listener: (this: T, event: HTMLElementEventMap[K]) => void,
   options?: AddEventListenerOptions | boolean
 ): Disposable;
+export function disposableListener<
+  T extends SVGElement,
+  K extends keyof SVGElementEventMap,
+>(
+  target: T,
+  event: K,
+  listener: (this: T, event: SVGElementEventMap[K]) => void,
+  options?: AddEventListenerOptions | boolean
+): Disposable;
 export function disposableListener<K extends keyof DocumentEventMap>(
   target: Document,
   event: K,

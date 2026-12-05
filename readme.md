@@ -58,6 +58,9 @@ Creates a `setInterval` and returns a disposable that clears it.
 ### disposableListener(target, event, listener, options?)
 
 Adds an event listener and returns a disposable that removes it.
+TypeScript infers native event and callback receiver types for HTML elements,
+SVG elements, documents and windows. Other event targets and custom events
+use the general `EventTarget` overload.
 
 ### disposableCallback(setup)
 
