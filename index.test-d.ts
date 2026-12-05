@@ -1,6 +1,6 @@
 import { expectError, expectType } from "tsd";
+import type { Disposable } from "./index.js";
 import {
-  type Disposable,
   disposableCallback,
   disposableInterval,
   disposableListener,
