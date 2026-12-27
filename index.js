@@ -6,11 +6,20 @@ Create a disposable setTimeout wrapper.
 @returns {Disposable} A disposable that clears the timeout.
 */
 export function disposableTimer(callback, milliseconds) {
-  let id = setTimeout(callback, milliseconds);
+  if (typeof callback !== "function") {
+    throw new TypeError("Expected callback to be a function");
+  }
+
+  let id = setTimeout(function onTimeout() {
+    id = undefined;
+    Reflect.apply(callback, this, []);
+  }, milliseconds);
   return {
     [Symbol.dispose]() {
-      clearTimeout(id);
-      id = undefined;
+      if (id !== undefined) {
+        clearTimeout(id);
+        id = undefined;
+      }
     },
   };
 }
