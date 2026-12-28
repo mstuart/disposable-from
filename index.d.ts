@@ -42,6 +42,10 @@ export function disposableInterval(
   milliseconds: number
 ): Disposable;
 
+type TypedEventListener<Target, EventType> =
+  | ((this: Target, event: EventType) => void)
+  | { handleEvent: (event: EventType) => void };
+
 /**
 Create a disposable event listener wrapper.
 
@@ -65,7 +69,7 @@ export function disposableListener<
 >(
   target: T,
   event: K,
-  listener: (this: T, event: HTMLElementEventMap[K]) => void,
+  listener: TypedEventListener<T, HTMLElementEventMap[K]>,
   options?: AddEventListenerOptions | boolean
 ): Disposable;
 export function disposableListener<
@@ -74,19 +78,19 @@ export function disposableListener<
 >(
   target: T,
   event: K,
-  listener: (this: T, event: SVGElementEventMap[K]) => void,
+  listener: TypedEventListener<T, SVGElementEventMap[K]>,
   options?: AddEventListenerOptions | boolean
 ): Disposable;
 export function disposableListener<K extends keyof DocumentEventMap>(
   target: Document,
   event: K,
-  listener: (this: Document, event: DocumentEventMap[K]) => void,
+  listener: TypedEventListener<Document, DocumentEventMap[K]>,
   options?: AddEventListenerOptions | boolean
 ): Disposable;
 export function disposableListener<K extends keyof WindowEventMap>(
   target: Window,
   event: K,
-  listener: (this: Window, event: WindowEventMap[K]) => void,
+  listener: TypedEventListener<Window, WindowEventMap[K]>,
   options?: AddEventListenerOptions | boolean
 ): Disposable;
 export function disposableListener(

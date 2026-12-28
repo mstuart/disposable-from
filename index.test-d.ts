@@ -80,3 +80,39 @@ expectType<Disposable>(
     expectType<Event>(event);
   })
 );
+
+expectType<Disposable>(
+  disposableListener(button, "keydown", {
+    handleEvent(event) {
+      expectType<HTMLElementEventMap["keydown"]>(event);
+    },
+  })
+);
+expectType<Disposable>(
+  disposableListener(svg, "click", {
+    handleEvent(event) {
+      expectType<SVGElementEventMap["click"]>(event);
+    },
+  })
+);
+expectType<Disposable>(
+  disposableListener(document_, "paste", {
+    handleEvent(event) {
+      expectType<DocumentEventMap["paste"]>(event);
+    },
+  })
+);
+expectType<Disposable>(
+  disposableListener(window_, "message", {
+    handleEvent(event) {
+      expectType<WindowEventMap["message"]>(event);
+    },
+  })
+);
+expectType<Disposable>(
+  disposableListener(target, "custom-event", {
+    handleEvent(event) {
+      expectType<Event>(event);
+    },
+  })
+);
