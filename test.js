@@ -75,10 +75,21 @@ test("disposableInterval clears interval on dispose", (t) => {
   });
 });
 
-test("disposableInterval is safe to dispose multiple times", (t) => {
+test.serial("disposableInterval clears its handle only once", (t) => {
+  const originalClearInterval = globalThis.clearInterval;
+  const clearedHandles = [];
+  t.teardown(() => {
+    globalThis.clearInterval = originalClearInterval;
+  });
+  globalThis.clearInterval = (handle) => {
+    clearedHandles.push(handle);
+    originalClearInterval(handle);
+  };
+
   const interval = disposableInterval(noop, 100_000);
   interval[Symbol.dispose]();
-  t.notThrows(() => interval[Symbol.dispose]());
+  interval[Symbol.dispose]();
+  t.is(clearedHandles.length, 1);
 });
 
 // DisposableListener tests

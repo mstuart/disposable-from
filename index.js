@@ -35,8 +35,10 @@ export function disposableInterval(callback, milliseconds) {
   let id = setInterval(callback, milliseconds);
   return {
     [Symbol.dispose]() {
-      clearInterval(id);
-      id = undefined;
+      if (id !== undefined) {
+        clearInterval(id);
+        id = undefined;
+      }
     },
   };
 }
